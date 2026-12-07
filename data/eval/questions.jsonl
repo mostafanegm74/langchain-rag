@@ -1,0 +1,35 @@
+{"id": 1, "type": "direct", "lang": "en", "question": "How many days of annual leave do employees get?", "gold": "21 working days", "source": "annual_leave.en"}
+{"id": 2, "type": "direct", "lang": "en", "question": "Until when can carried-over leave be used?", "gold": "expire on March 31", "source": "annual_leave.en"}
+{"id": 3, "type": "direct", "lang": "en", "question": "How many remote days per week are allowed?", "gold": "up to 2 days per week", "source": "remote_work.en"}
+{"id": 4, "type": "direct", "lang": "en", "question": "What are the core hours?", "gold": "10:00 to 16:00", "source": "remote_work.en"}
+{"id": 5, "type": "direct", "lang": "en", "question": "What is the hotel limit per night in Cairo?", "gold": "3,500 EGP per night", "source": "expenses.en"}
+{"id": 6, "type": "direct", "lang": "en", "question": "When are approved expense claims paid?", "gold": "25th of each month", "source": "expenses.en"}
+{"id": 7, "type": "direct", "lang": "en", "question": "How long should a password be?", "gold": "at least 14 characters", "source": "it_security.en"}
+{"id": 8, "type": "direct", "lang": "en", "question": "Within how many hours must I report a lost laptop?", "gold": "within 2 hours", "source": "it_security.en"}
+{"id": 9, "type": "direct", "lang": "en", "question": "What time do I pick up my laptop on the first day?", "gold": "9:30", "source": "onboarding.en"}
+{"id": 10, "type": "direct", "lang": "en", "question": "How long is the probation period?", "gold": "probation period is 3 months", "source": "onboarding.en"}
+{"id": 11, "type": "direct", "lang": "en", "question": "When do performance reviews happen?", "gold": "June and December", "source": "performance.en"}
+{"id": 12, "type": "direct", "lang": "en", "question": "How long is the improvement plan?", "gold": "60-day improvement plan", "source": "performance.en"}
+{"id": 13, "type": "direct", "lang": "ar", "question": "كم يوم إجازة سنوية يحصل عليها الموظف؟", "gold": "21 يوم عمل", "source": "annual_leave.ar"}
+{"id": 14, "type": "direct", "lang": "ar", "question": "متى تنتهي صلاحية الأيام المرحّلة من الإجازة؟", "gold": "31 مارس", "source": "annual_leave.ar"}
+{"id": 15, "type": "direct", "lang": "ar", "question": "كم يوم يمكنني العمل فيها عن بعد في الأسبوع؟", "gold": "حتى يومين في الأسبوع", "source": "remote_work.ar"}
+{"id": 16, "type": "direct", "lang": "ar", "question": "ما هي ساعات التواجد الأساسية؟", "gold": "10:00 صباحًا", "source": "remote_work.ar"}
+{"id": 17, "type": "direct", "lang": "ar", "question": "ما الحد الأقصى لتكلفة الفندق في القاهرة لليلة؟", "gold": "3500 جنيه لليلة", "source": "expenses.ar"}
+{"id": 18, "type": "direct", "lang": "ar", "question": "متى تُصرف المصروفات المعتمدة؟", "gold": "يوم 25 من كل شهر", "source": "expenses.ar"}
+{"id": 19, "type": "direct", "lang": "ar", "question": "كم يجب أن يكون طول كلمة المرور؟", "gold": "14 حرفًا", "source": "it_security.ar"}
+{"id": 20, "type": "direct", "lang": "ar", "question": "خلال كم ساعة أبلغ عن فقدان الجهاز؟", "gold": "خلال ساعتين", "source": "it_security.ar"}
+{"id": 21, "type": "direct", "lang": "ar", "question": "الساعة كم أستلم الحاسوب في اليوم الأول؟", "gold": "الساعة 9:30", "source": "onboarding.ar"}
+{"id": 22, "type": "direct", "lang": "ar", "question": "كم مدة فترة الاختبار؟", "gold": "فترة الاختبار 3 أشهر", "source": "onboarding.ar"}
+{"id": 23, "type": "direct", "lang": "ar", "question": "متى يتم تقييم الأداء؟", "gold": "يونيو وديسمبر", "source": "performance.ar"}
+{"id": 24, "type": "direct", "lang": "ar", "question": "كم مدة خطة التحسين؟", "gold": "60 يومًا", "source": "performance.ar"}
+{"id": 25, "type": "paraphrase", "lang": "en", "question": "How many vacation days do I have each year?", "gold": "21 working days", "source": "annual_leave.en"}
+{"id": 26, "type": "paraphrase", "lang": "en", "question": "Can I work from home on weekdays?", "gold": "up to 2 days per week", "source": "remote_work.en"}
+{"id": 27, "type": "paraphrase", "lang": "en", "question": "What do I do if my phone gets stolen?", "gold": "within 2 hours", "source": "it_security.en"}
+{"id": 28, "type": "paraphrase", "lang": "en", "question": "Do I need a doctor's note when I'm ill?", "gold": "medical report", "source": "annual_leave.en"}
+{"id": 29, "type": "paraphrase", "lang": "ar", "question": "هل أحتاج شهادة من الطبيب إذا مرضت؟", "gold": "تقرير طبي", "source": "annual_leave.ar"}
+{"id": 30, "type": "paraphrase", "lang": "ar", "question": "كم يوم أقدر آخد أجازة في السنة؟", "gold": "21 يوم عمل", "source": "annual_leave.ar"}
+{"id": 31, "type": "paraphrase", "lang": "ar", "question": "ينفع أشتغل من البيت كام يوم في الأسبوع؟", "gold": "حتى يومين في الأسبوع", "source": "remote_work.ar"}
+{"id": 32, "type": "out_of_scope", "lang": "en", "question": "What is the capital of France?", "gold": null, "source": null}
+{"id": 33, "type": "out_of_scope", "lang": "en", "question": "How do I cook rice?", "gold": null, "source": null}
+{"id": 34, "type": "out_of_scope", "lang": "ar", "question": "ما هي عاصمة فرنسا؟", "gold": null, "source": null}
+{"id": 35, "type": "out_of_scope", "lang": "ar", "question": "كيف أطبخ الأرز؟", "gold": null, "source": null}

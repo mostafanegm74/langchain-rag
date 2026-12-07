@@ -1,0 +1,12 @@
+{
+  "source": "github.com/mostafanegm74/rag-docs-qa reports/eval.json (default hybrid TF-IDF variant)",
+  "n_chunks": 48,
+  "hit@1": 0.903,
+  "hit@3": 1.0,
+  "mrr": 0.952,
+  "abstain_auc": 1.0,
+  "by_type_hit@3": {
+    "direct": 1.0,
+    "paraphrase": 1.0
+  }
+}

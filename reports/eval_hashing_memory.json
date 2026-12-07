@@ -1,0 +1,48 @@
+{
+  "n_questions": 35,
+  "answerable": 31,
+  "out_of_scope": 4,
+  "hit@1": 0.871,
+  "hit@3": 1.0,
+  "mrr": 0.925,
+  "by_type_hit@3": {
+    "direct": 1.0,
+    "paraphrase": 1.0
+  },
+  "abstain_auc": 0.952,
+  "suggested_min_score": null,
+  "misses": [
+    {
+      "id": 17,
+      "type": "direct",
+      "lang": "ar",
+      "rank": 3,
+      "top_score": 0.309
+    },
+    {
+      "id": 25,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.259
+    },
+    {
+      "id": 26,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.31
+    },
+    {
+      "id": 29,
+      "type": "paraphrase",
+      "lang": "ar",
+      "rank": 3,
+      "top_score": 0.119
+    }
+  ],
+  "embeddings": "hashing",
+  "model": null,
+  "store": "memory",
+  "n_chunks": 48
+}
