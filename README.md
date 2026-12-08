@@ -24,11 +24,12 @@ Same 48 chunks, 31 answerable questions (direct and paraphrased, Arabic and Engl
 |---|---|---|---|---|
 | TF-IDF hybrid ([rag-docs-qa](https://github.com/mostafanegm74/rag-docs-qa)) | 0.90 | 1.00 | 0.95 | 1.00 |
 | LangChain + hashing embeddings (no model) | 0.87 | 1.00 | 0.93 | 0.95 |
-| LangChain + Hugging Face multilingual embeddings | not measured yet | | | |
+| LangChain + Hugging Face multilingual embeddings | 0.52 | 0.87 | 0.68 | 1.00 |
 | ... + Pinecone | not measured yet | | | |
 
 Honest notes:
-- **The Hugging Face and Pinecone rows are not measured yet.** The model download and Pinecone were not reachable from the environment where this was built. Run the commands below and the table fills itself in `reports/`.
+- **Dense embeddings lost to TF-IDF here.** The small multilingual MiniLM model ranks the right chunk first only about half the time on this corpus (Hit@1 0.52), while keyword matching gets 0.90. The questions share exact terms with the documents and the corpus is small, so lexical retrieval wins; the dense model still separates out-of-scope questions perfectly (AUC 1.00). The next step is hybrid retrieval (BM25 + embeddings) or a stronger multilingual model such as `multilingual-e5`.
+- The Hugging Face row is produced by the `Eval (Hugging Face embeddings)` GitHub Actions workflow; the report is in `reports/eval_hf_memory.json`. The Pinecone row needs an API key and is not measured yet.
 - The hashing baseline is lexical, so it mostly confirms the pipeline and the evaluation work; it is not expected to beat TF-IDF.
 - 35 self-written questions over fictional documents show the method, not production accuracy.
 

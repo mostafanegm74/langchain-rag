@@ -13,7 +13,7 @@ from .chain import RagChain, build_llm
 from .ingest import load_documents
 from .store import build_embeddings, build_vector_store
 
-DEFAULT_MIN_SCORE = {"hashing": 0.10, "hf": 0.35}
+DEFAULT_MIN_SCORE = {"hashing": 0.10, "hf": 0.30}
 
 app = FastAPI(title="langchain-rag", version="0.1.0")
 
