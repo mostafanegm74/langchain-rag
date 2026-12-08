@@ -21,7 +21,7 @@ def test_main_writes_report(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(ev, "REPORTS", tmp_path)
     main(["--embeddings", "hashing"])
-    assert (tmp_path / "eval_hashing_memory.json").exists()
+    assert (tmp_path / "eval_hashing_dense_memory.json").exists()
     assert "TF-IDF hybrid (rag-docs-qa)" in capsys.readouterr().out
 
 

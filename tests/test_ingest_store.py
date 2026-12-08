@@ -56,3 +56,19 @@ def test_hf_embeddings_need_the_extra(monkeypatch):
     monkeypatch.setattr(builtins, "__import__", fake_import)
     with pytest.raises(ImportError, match=r"\.\[hf\]"):
         build_embeddings("hf")
+
+
+def test_hybrid_retriever_finds_exact_terms(docs):
+    from lcrag.hybrid import HybridStore
+
+    store = build_vector_store(docs, HashingEmbeddings(), "memory", retriever="hybrid")
+    assert isinstance(store, HybridStore)
+    hits = store.similarity_search_with_score("How many remote days per week are allowed?", k=3)
+    assert len(hits) == 3
+    assert "remote" in hits[0][0].metadata["source"]
+    assert hits[0][1] >= hits[1][1] or hits[1][1] == 0.0
+
+
+def test_unknown_retriever_rejected(docs):
+    with pytest.raises(ValueError):
+        build_vector_store(docs, HashingEmbeddings(), "memory", retriever="sparse")

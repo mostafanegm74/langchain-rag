@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/eval-hf.yml"]
+    paths: [".github/workflows/eval-hf.yml", "src/lcrag/hybrid.py", "src/lcrag/store.py"]
 
 permissions:
   contents: write
@@ -24,13 +24,21 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[hf]"
 
-      - name: Retrieval evaluation (multilingual MiniLM)
-        run: python -m lcrag.evaluate --embeddings hf | tee reports/eval_hf_memory.txt
+      - name: Evaluate models x retrievers
+        run: |
+          rm -f reports/eval_hf_*
+          for model in sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 intfloat/multilingual-e5-base intfloat/multilingual-e5-large BAAI/bge-m3; do
+            for retriever in dense hybrid; do
+              python -m lcrag.evaluate --embeddings hf --model "$model" --retriever "$retriever" | tee -a reports/eval_hf_summary.txt
+              echo >> reports/eval_hf_summary.txt
+            done
+          done
 
-      - name: Commit report
+      - name: Commit reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add reports/
-          git commit -m "Add Hugging Face embeddings eval report [skip ci]" || echo "no changes"
+          git add -A reports/
+          git commit -m "Update Hugging Face embeddings eval reports [skip ci]" || echo "no changes"
+          git pull --rebase
           git push

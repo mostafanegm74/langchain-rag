@@ -43,6 +43,7 @@
   ],
   "embeddings": "hashing",
   "model": null,
+  "retriever": "dense",
   "store": "memory",
   "n_chunks": 48
 }

@@ -89,25 +89,35 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--embeddings", choices=["hashing", "hf"], default="hashing")
     parser.add_argument("--store", choices=["memory", "pinecone"], default="memory")
+    parser.add_argument("--retriever", choices=["dense", "hybrid"], default="dense")
     parser.add_argument("--model", default=None, help="Hugging Face model name (with --embeddings hf)")
     args = parser.parse_args(argv)
 
     try:
         embeddings = build_embeddings(args.embeddings, args.model)
         docs = load_documents()
-        store = build_vector_store(docs, embeddings, args.store)
+        store = build_vector_store(docs, embeddings, args.store, retriever=args.retriever)
     except (ImportError, RuntimeError) as exc:
         parser.exit(1, f"{exc}\n")
 
     result = evaluate(store, load_questions())
-    result.update({"embeddings": args.embeddings, "model": args.model, "store": args.store, "n_chunks": len(docs)})
+    result.update(
+        {
+            "embeddings": args.embeddings,
+            "model": args.model,
+            "retriever": args.retriever,
+            "store": args.store,
+            "n_chunks": len(docs),
+        }
+    )
     baseline = json.loads((data_dir() / "baseline_tfidf.json").read_text(encoding="utf-8"))
 
     REPORTS.mkdir(exist_ok=True)
-    out = REPORTS / f"eval_{args.embeddings}_{args.store}.json"
+    tag = (args.model or "").split("/")[-1]
+    out = REPORTS / ("_".join(x for x in ["eval", args.embeddings, tag, args.retriever, args.store] if x) + ".json")
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    label = f"LangChain + {args.embeddings} embeddings ({args.store})"
+    label = f"LangChain {args.retriever} + {args.embeddings} {tag} ({args.store})".replace("  ", " ")
     print(f"{len(docs)} chunks, {result['answerable']} answerable + {result['out_of_scope']} out-of-scope questions\n")
     print(comparison_table(label, result, baseline))
     print(f"\nHit@3 by type: {result['by_type_hit@3']}  suggested min score: {result['suggested_min_score']}")

@@ -64,16 +64,32 @@ def build_embeddings(kind: str | None = None, model: str | None = None) -> Embed
             from langchain_huggingface import HuggingFaceEmbeddings
         except ImportError as exc:
             raise ImportError('Hugging Face embeddings need: pip install -e ".[hf]"') from exc
+        name = model or os.getenv("LCRAG_EMBED_MODEL", DEFAULT_MODEL)
+        # E5 models are trained with "query: " / "passage: " prefixes and lose accuracy without them.
+        e5 = "e5" in name.lower()
         return HuggingFaceEmbeddings(
-            model_name=model or os.getenv("LCRAG_EMBED_MODEL", DEFAULT_MODEL),
-            encode_kwargs={"normalize_embeddings": True},
+            model_name=name,
+            encode_kwargs={"normalize_embeddings": True, **({"prompt": "passage: "} if e5 else {})},
+            query_encode_kwargs={"normalize_embeddings": True, **({"prompt": "query: "} if e5 else {})},
         )
     raise ValueError(f"unknown embeddings '{kind}' (use 'hf' or 'hashing')")
 
 
 def build_vector_store(
-    docs: Sequence[Document], embeddings: Embeddings, kind: str | None = None, index_name: str | None = None
+    docs: Sequence[Document],
+    embeddings: Embeddings,
+    kind: str | None = None,
+    index_name: str | None = None,
+    retriever: str | None = None,
 ) -> VectorStore:
+    """retriever="hybrid" wraps the vector store with BM25 + Reciprocal Rank Fusion (see hybrid.py)."""
+    retriever = (retriever or os.getenv("LCRAG_RETRIEVER", "dense")).lower()
+    if retriever == "hybrid":
+        from .hybrid import HybridStore
+
+        return HybridStore(docs, build_vector_store(docs, embeddings, kind, index_name, "dense"))
+    if retriever != "dense":
+        raise ValueError(f"unknown retriever '{retriever}' (use 'dense' or 'hybrid')")
     kind = (kind or os.getenv("LCRAG_VECTOR_STORE", "memory")).lower()
     if kind == "memory":
         store = InMemoryVectorStore(embeddings)
