@@ -10,7 +10,8 @@ The documents are fictional HR policies of a made-up company (12 files, Arabic a
 
 - **LangChain pipeline**: `MarkdownHeaderTextSplitter` + `RecursiveCharacterTextSplitter`, a `VectorStore` retriever with scores, and an LCEL chain (`prompt | ChatAnthropic | StrOutputParser`) that answers only from cited passages.
 - **Swappable parts** chosen by environment variables:
-  - embeddings: Hugging Face `paraphrase-multilingual-MiniLM-L12-v2` (`hf`) or a no-model hashing baseline (`hashing`);
+  - embeddings: any Hugging Face model (`hf`; MiniLM, multilingual-E5, bge-m3 benchmarked) or a no-model hashing baseline (`hashing`);
+  - retriever: dense vector search (`dense`) or **hybrid BM25 + embeddings with Reciprocal Rank Fusion** (`hybrid`);
   - vector store: LangChain `InMemoryVectorStore` (`memory`) or a **Pinecone** serverless index (`pinecone`, created on first run, idempotent upserts).
 - **Abstention**: if the best passage scores below a threshold, it says it could not find the answer (in the question's language) instead of guessing.
 - **Evaluation**: Hit@1, Hit@3, MRR and abstention AUC, printed next to the TF-IDF baseline, plus a suggested threshold from the data.
@@ -23,15 +24,22 @@ Same 48 chunks, 31 answerable questions (direct and paraphrased, Arabic and Engl
 | Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
 |---|---|---|---|---|
 | TF-IDF hybrid ([rag-docs-qa](https://github.com/mostafanegm74/rag-docs-qa)) | 0.90 | 1.00 | 0.95 | 1.00 |
-| LangChain + hashing embeddings (no model) | 0.87 | 1.00 | 0.93 | 0.95 |
-| LangChain + Hugging Face multilingual embeddings | 0.52 | 0.87 | 0.68 | 1.00 |
+| Hashing embeddings, dense (no model) | 0.87 | 1.00 | 0.93 | 0.95 |
+| MiniLM-L12 multilingual, dense | 0.52 | 0.87 | 0.68 | 1.00 |
+| **MiniLM-L12 multilingual + BM25 hybrid (RRF)** | **0.97** | **1.00** | **0.98** | **1.00** |
+| multilingual-e5-base, dense | 0.94 | 1.00 | 0.96 | 1.00 |
+| bge-m3 + BM25 hybrid | 0.94 | 1.00 | 0.96 | 1.00 |
+| **multilingual-e5-large, dense** | **1.00** | **1.00** | **1.00** | **1.00** |
 | ... + Pinecone | not measured yet | | | |
 
-Honest notes:
-- **Dense embeddings lost to TF-IDF here.** The small multilingual MiniLM model ranks the right chunk first only about half the time on this corpus (Hit@1 0.52), while keyword matching gets 0.90. The questions share exact terms with the documents and the corpus is small, so lexical retrieval wins; the dense model still separates out-of-scope questions perfectly (AUC 1.00). The next step is hybrid retrieval (BM25 + embeddings) or a stronger multilingual model such as `multilingual-e5`.
-- The Hugging Face row is produced by the `Eval (Hugging Face embeddings)` GitHub Actions workflow; the report is in `reports/eval_hf_memory.json`. The Pinecone row needs an API key and is not measured yet.
-- The hashing baseline is lexical, so it mostly confirms the pipeline and the evaluation work; it is not expected to beat TF-IDF.
-- 35 self-written questions over fictional documents show the method, not production accuracy.
+Full results for every model x retriever: [`reports/eval_hf_summary.txt`](reports/eval_hf_summary.txt), produced by the `Eval (Hugging Face embeddings)` GitHub Actions workflow.
+
+What the numbers say:
+- **A small dense model alone is not enough.** MiniLM puts the right passage first only half the time; adding BM25 with Reciprocal Rank Fusion lifts Hit@1 from 0.52 to 0.97 with no extra model and no tuned weights.
+- **Model choice matters more than the vector store.** E5 models (with their `query:` / `passage:` prefixes) reach 0.94-1.00 on their own.
+- **Recommended setup:** `multilingual-e5-large` when accuracy matters most; MiniLM + hybrid when the service must be small and fast on CPU.
+- Abstention separates answerable from out-of-scope questions almost perfectly (AUC 0.99-1.00). Each model needs its own threshold (MiniLM ~0.27, E5 ~0.78), printed as "suggested min score".
+- 35 self-written questions over fictional documents show the method, not production accuracy; a perfect score here means "no misses on this set", not "never wrong".
 
 ## Quick start
 
@@ -46,7 +54,8 @@ Real embeddings and Pinecone:
 
 ```bash
 pip install -e ".[hf,pinecone,llm]"
-python -m lcrag.evaluate --embeddings hf                     # downloads the model once (~470 MB)
+python -m lcrag.evaluate --embeddings hf --retriever hybrid  # MiniLM + BM25 (downloads ~470 MB once)
+python -m lcrag.evaluate --embeddings hf --model intfloat/multilingual-e5-large
 export PINECONE_API_KEY=...                                  # Windows: set PINECONE_API_KEY=...
 python -m lcrag.evaluate --embeddings hf --store pinecone
 ```
@@ -69,6 +78,7 @@ After switching to Hugging Face embeddings, set `LCRAG_MIN_SCORE` to the "sugges
 src/lcrag/
   ingest.py     markdown -> LangChain Documents (section split + windows, metadata)
   store.py      embeddings (hf | hashing) and vector stores (memory | pinecone)
+  hybrid.py     BM25 over normalised Arabic/English + RRF fusion with the vector store
   chain.py      retrieval, abstention, LCEL answer chain
   evaluate.py   35-question benchmark and comparison with the TF-IDF baseline
   api.py        FastAPI: /ask, /health
