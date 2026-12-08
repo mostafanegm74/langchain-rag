@@ -1,0 +1,80 @@
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain dense + hf paraphrase-multilingual-MiniLM-L12-v2 (memory) | 0.52 | 0.87 | 0.68 | 1.00 |
+
+Hit@3 by type: {'direct': 0.875, 'paraphrase': 0.857}  suggested min score: 0.302
+Report: reports/eval_hf_paraphrase-multilingual-MiniLM-L12-v2_dense_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain hybrid + hf paraphrase-multilingual-MiniLM-L12-v2 (memory) | 0.97 | 1.00 | 0.98 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.268
+Report: reports/eval_hf_paraphrase-multilingual-MiniLM-L12-v2_hybrid_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain dense + hf multilingual-e5-base (memory) | 0.94 | 1.00 | 0.96 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.771
+Report: reports/eval_hf_multilingual-e5-base_dense_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain hybrid + hf multilingual-e5-base (memory) | 0.94 | 1.00 | 0.97 | 0.99 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: None
+Report: reports/eval_hf_multilingual-e5-base_hybrid_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain dense + hf multilingual-e5-large (memory) | 1.00 | 1.00 | 1.00 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.785
+Report: reports/eval_hf_multilingual-e5-large_dense_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain hybrid + hf multilingual-e5-large (memory) | 0.97 | 1.00 | 0.98 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.785
+Report: reports/eval_hf_multilingual-e5-large_hybrid_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain dense + hf bge-m3 (memory) | 0.87 | 1.00 | 0.94 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.462
+Report: reports/eval_hf_bge-m3_dense_memory.json
+
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain hybrid + hf bge-m3 (memory) | 0.94 | 1.00 | 0.96 | 1.00 |
+
+Hit@3 by type: {'direct': 1.0, 'paraphrase': 1.0}  suggested min score: 0.457
+Report: reports/eval_hf_bge-m3_hybrid_memory.json
+

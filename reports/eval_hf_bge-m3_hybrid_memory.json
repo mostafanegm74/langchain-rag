@@ -1,0 +1,35 @@
+{
+  "n_questions": 35,
+  "answerable": 31,
+  "out_of_scope": 4,
+  "hit@1": 0.935,
+  "hit@3": 1.0,
+  "mrr": 0.962,
+  "by_type_hit@3": {
+    "direct": 1.0,
+    "paraphrase": 1.0
+  },
+  "abstain_auc": 1.0,
+  "suggested_min_score": 0.457,
+  "misses": [
+    {
+      "id": 26,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.533
+    },
+    {
+      "id": 29,
+      "type": "paraphrase",
+      "lang": "ar",
+      "rank": 3,
+      "top_score": 0.544
+    }
+  ],
+  "embeddings": "hf",
+  "model": "BAAI/bge-m3",
+  "retriever": "hybrid",
+  "store": "memory",
+  "n_chunks": 48
+}

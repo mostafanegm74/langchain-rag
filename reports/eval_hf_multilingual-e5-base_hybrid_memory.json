@@ -1,0 +1,35 @@
+{
+  "n_questions": 35,
+  "answerable": 31,
+  "out_of_scope": 4,
+  "hit@1": 0.935,
+  "hit@3": 1.0,
+  "mrr": 0.968,
+  "by_type_hit@3": {
+    "direct": 1.0,
+    "paraphrase": 1.0
+  },
+  "abstain_auc": 0.992,
+  "suggested_min_score": null,
+  "misses": [
+    {
+      "id": 25,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.83
+    },
+    {
+      "id": 29,
+      "type": "paraphrase",
+      "lang": "ar",
+      "rank": 2,
+      "top_score": 0.743
+    }
+  ],
+  "embeddings": "hf",
+  "model": "intfloat/multilingual-e5-base",
+  "retriever": "hybrid",
+  "store": "memory",
+  "n_chunks": 48
+}

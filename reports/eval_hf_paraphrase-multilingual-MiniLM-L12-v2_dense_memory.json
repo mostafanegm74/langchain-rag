@@ -119,7 +119,8 @@
     }
   ],
   "embeddings": "hf",
-  "model": null,
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "retriever": "dense",
   "store": "memory",
   "n_chunks": 48
 }
