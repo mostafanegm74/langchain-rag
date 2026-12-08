@@ -1,0 +1,36 @@
+name: Eval (Hugging Face embeddings)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/eval-hf.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  eval-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install (CPU torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[hf]"
+
+      - name: Retrieval evaluation (multilingual MiniLM)
+        run: python -m lcrag.evaluate --embeddings hf | tee reports/eval_hf_memory.txt
+
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git commit -m "Add Hugging Face embeddings eval report [skip ci]" || echo "no changes"
+          git push
