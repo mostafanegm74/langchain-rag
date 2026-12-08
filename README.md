@@ -6,6 +6,8 @@ Arabic and English document Q&A built with **LangChain**, **Hugging Face embeddi
 
 The documents are fictional HR policies of a made-up company (12 files, Arabic and English).
 
+![Architecture](docs/architecture.png)
+
 ## What it shows
 
 - **LangChain pipeline**: `MarkdownHeaderTextSplitter` + `RecursiveCharacterTextSplitter`, a `VectorStore` retriever with scores, and an LCEL chain (`prompt | ChatAnthropic | StrOutputParser`) that answers only from cited passages.
@@ -18,6 +20,8 @@ The documents are fictional HR policies of a made-up company (12 files, Arabic a
 - **Runs without keys or downloads**: the hashing embeddings make tests and CI self-contained.
 
 ## Results
+
+![Benchmark](docs/results.png)
 
 Same 48 chunks, 31 answerable questions (direct and paraphrased, Arabic and English, including Egyptian dialect) and 4 out-of-scope questions.
 
