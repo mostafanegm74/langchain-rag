@@ -1,0 +1,9 @@
+48 chunks, 31 answerable + 4 out-of-scope questions
+
+| Retriever | Hit@1 | Hit@3 | MRR | Abstain AUC |
+|---|---|---|---|---|
+| TF-IDF hybrid (rag-docs-qa) | 0.90 | 1.00 | 0.95 | 1.00 |
+| LangChain + hf embeddings (memory) | 0.52 | 0.87 | 0.68 | 1.00 |
+
+Hit@3 by type: {'direct': 0.875, 'paraphrase': 0.857}  suggested min score: 0.302
+Report: reports/eval_hf_memory.json

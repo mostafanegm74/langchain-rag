@@ -1,0 +1,125 @@
+{
+  "n_questions": 35,
+  "answerable": 31,
+  "out_of_scope": 4,
+  "hit@1": 0.516,
+  "hit@3": 0.871,
+  "mrr": 0.683,
+  "by_type_hit@3": {
+    "direct": 0.875,
+    "paraphrase": 0.857
+  },
+  "abstain_auc": 1.0,
+  "suggested_min_score": 0.302,
+  "misses": [
+    {
+      "id": 1,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.807
+    },
+    {
+      "id": 4,
+      "type": "direct",
+      "lang": "en",
+      "rank": 3,
+      "top_score": 0.615
+    },
+    {
+      "id": 5,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.733
+    },
+    {
+      "id": 6,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.637
+    },
+    {
+      "id": 7,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.586
+    },
+    {
+      "id": 8,
+      "type": "direct",
+      "lang": "en",
+      "rank": null,
+      "top_score": 0.5
+    },
+    {
+      "id": 9,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.528
+    },
+    {
+      "id": 12,
+      "type": "direct",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.665
+    },
+    {
+      "id": 14,
+      "type": "direct",
+      "lang": "ar",
+      "rank": 3,
+      "top_score": 0.638
+    },
+    {
+      "id": 18,
+      "type": "direct",
+      "lang": "ar",
+      "rank": null,
+      "top_score": 0.641
+    },
+    {
+      "id": 20,
+      "type": "direct",
+      "lang": "ar",
+      "rank": null,
+      "top_score": 0.531
+    },
+    {
+      "id": 25,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": null,
+      "top_score": 0.472
+    },
+    {
+      "id": 26,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.565
+    },
+    {
+      "id": 27,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.478
+    },
+    {
+      "id": 28,
+      "type": "paraphrase",
+      "lang": "en",
+      "rank": 2,
+      "top_score": 0.405
+    }
+  ],
+  "embeddings": "hf",
+  "model": null,
+  "store": "memory",
+  "n_chunks": 48
+}
